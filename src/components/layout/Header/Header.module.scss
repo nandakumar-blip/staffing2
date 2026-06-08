@@ -1,0 +1,398 @@
+// =============================================================================
+// Header / Navigation Styles — ProveIT Catalysts
+// =============================================================================
+
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+// ── Header Shell ─────────────────────────────────────────────────────────────
+.header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: $z-sticky;
+  background: var(--color-header-bg);
+  border-bottom: 1px solid var(--color-header-border);
+  transition:
+    background $transition-base,
+    border-color $transition-base,
+    box-shadow $transition-base;
+
+  &.scrolled {
+    box-shadow: $shadow-md;
+    border-bottom-color: var(--color-border);
+  }
+}
+
+.inner {
+  @include container;
+  height: $header-height;
+  @include flex-between;
+  gap: $space-4;
+
+  @include respond-below('md') {
+    height: $header-height-mobile;
+  }
+}
+
+// ── Logo ─────────────────────────────────────────────────────────────────────
+.logo {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  text-decoration: none;
+  flex-shrink: 0;
+
+  @include focus-ring;
+}
+
+.logoMark {
+  width: 40px;
+  height: 40px;
+  background: var(--gradient-accent);
+  border-radius: $radius-md;
+  @include flex-center;
+  flex-shrink: 0;
+
+  span {
+    font-family: $font-heading;
+    font-size: $text-xl;
+    font-weight: $font-extrabold;
+    color: #ffffff;
+    line-height: 1;
+  }
+
+  @include respond-below('sm') {
+    width: 34px;
+    height: 34px;
+
+    span { font-size: $text-lg; }
+  }
+}
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.logoName {
+  font-family: $font-heading;
+  font-size: $text-lg;
+  font-weight: $font-bold;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+}
+
+.logoSub {
+  font-size: $text-xs;
+  font-weight: $font-medium;
+  color: var(--color-text-muted);
+  letter-spacing: 0.02em;
+}
+
+// ── Desktop Navigation ────────────────────────────────────────────────────────
+.nav {
+  display: none;
+
+  @include respond-to('lg') {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.navItem {
+  position: relative;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: $space-2 $space-3;
+  font-size: $text-sm;
+  font-weight: $font-medium;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  border-radius: $radius-md;
+  transition: color $transition-fast, background $transition-fast;
+  white-space: nowrap;
+
+  @include focus-ring;
+
+  &:hover {
+    color: var(--color-primary);
+    background: var(--color-surface);
+  }
+
+  &.navLinkActive {
+    color: var(--color-primary);
+    font-weight: $font-semibold;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: $space-3;
+      right: $space-3;
+      height: 2px;
+      background: var(--color-primary);
+      border-radius: $radius-full;
+    }
+  }
+}
+
+.chevron {
+  transition: transform $transition-fast;
+  margin-top: 1px;
+
+  &.chevronOpen {
+    transform: rotate(-180deg);
+  }
+}
+
+// ── Dropdown / Mega Menu ──────────────────────────────────────────────────────
+.dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 300px;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: $radius-xl;
+  box-shadow: $shadow-xl;
+  padding: $space-3;
+  z-index: $z-dropdown;
+  overflow: hidden;
+}
+
+.dropdownList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dropdownLink {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: $space-3 $space-4;
+  border-radius: $radius-lg;
+  text-decoration: none;
+  transition: background $transition-fast;
+
+  @include focus-ring;
+
+  &:hover {
+    background: var(--color-surface);
+
+    .dropdownLabel {
+      color: var(--color-primary);
+    }
+  }
+}
+
+.dropdownLabel {
+  font-size: $text-sm;
+  font-weight: $font-semibold;
+  color: var(--color-text);
+  transition: color $transition-fast;
+}
+
+.dropdownDesc {
+  font-size: $text-xs;
+  color: var(--color-text-muted);
+  line-height: $leading-snug;
+}
+
+// ── Header Actions ────────────────────────────────────────────────────────────
+.actions {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  flex-shrink: 0;
+}
+
+.phoneLink {
+  display: none;
+  align-items: center;
+  gap: $space-1;
+  font-size: $text-xs;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color $transition-fast;
+
+  @include respond-to('xl') {
+    display: flex;
+  }
+
+  &:hover {
+    color: var(--color-primary);
+  }
+}
+
+.phoneText {
+  font-weight: $font-medium;
+}
+
+.ctaBtn {
+  display: none;
+
+  @include respond-to('lg') {
+    display: inline-flex;
+  }
+}
+
+// ── Hamburger ─────────────────────────────────────────────────────────────────
+.hamburger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: var(--color-text);
+  border-radius: $radius-md;
+  transition: background $transition-fast, color $transition-fast;
+
+  @include focus-ring;
+
+  &:hover {
+    background: var(--color-surface);
+    color: var(--color-primary);
+  }
+
+  @include respond-to('lg') {
+    display: none;
+  }
+}
+
+// ── Mobile Menu ───────────────────────────────────────────────────────────────
+.mobileMenu {
+  position: fixed;
+  top: $header-height-mobile;
+  right: 0;
+  bottom: 0;
+  width: min(360px, 100vw);
+  background: var(--color-header-bg);
+  border-left: 1px solid var(--color-border);
+  z-index: calc(#{$z-sticky} - 1);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: $space-4 0;
+
+  @include custom-scrollbar;
+}
+
+.mobileNavList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+}
+
+.mobileNavItem {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mobileNavToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: $space-4 $space-6;
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  .chevron {
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+  }
+}
+
+.mobileNavLink {
+  font-size: $text-base;
+  font-weight: $font-semibold;
+  color: var(--color-text);
+  text-decoration: none;
+  display: block;
+  text-align: left;
+
+  &.mobileNavLinkActive {
+    color: var(--color-primary);
+  }
+}
+
+.mobileSubList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.mobileSubLink {
+  display: block;
+  padding: $space-3 $space-8;
+  font-size: $text-sm;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-border);
+  transition: color $transition-fast, background $transition-fast;
+
+  &:last-child { border-bottom: none; }
+
+  &:hover {
+    color: var(--color-primary);
+    background: var(--color-surface-2);
+  }
+}
+
+.mobileCtas {
+  padding: $space-6;
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  border-top: 1px solid var(--color-border);
+  margin-top: auto;
+}
+
+.mobilePhone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  font-size: $text-sm;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  padding: $space-2;
+
+  &:hover { color: var(--color-primary); }
+}
+
+// ── Backdrop ──────────────────────────────────────────────────────────────────
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: calc(#{$z-sticky} - 2);
+  backdrop-filter: blur(2px);
+}

@@ -1,0 +1,38 @@
+// =============================================================================
+// BackToTop Button Styles — ProveIT Catalysts
+// =============================================================================
+
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.button {
+  position: fixed;
+  bottom: $space-8;
+  right: $space-8;
+  z-index: $z-sticky;
+
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+  border: none;
+  cursor: pointer;
+
+  @include flex-center;
+  box-shadow: $shadow-lg;
+  transition: background $transition-fast;
+
+  @include focus-ring;
+
+  &:hover {
+    background: var(--color-primary-dark);
+  }
+
+  @include respond-below('sm') {
+    bottom: $space-5;
+    right: $space-5;
+    width: 42px;
+    height: 42px;
+  }
+}

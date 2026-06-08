@@ -1,0 +1,254 @@
+// =============================================================================
+// Testimonials Section Styles — ProveIT Catalysts
+// =============================================================================
+
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.section {
+  @include section-padding;
+  background: var(--color-surface);
+  position: relative;
+  overflow: hidden;
+}
+
+.bgDecor {
+  position: absolute;
+  top: -200px;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 145, 218, 0.06), transparent 70%);
+  pointer-events: none;
+}
+
+.inner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: $space-12;
+}
+
+// ── Featured Testimonial ──────────────────────────────────────────────────────
+.featured {
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: $radius-2xl;
+  padding: $space-12 $space-10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: $space-8;
+  position: relative;
+  box-shadow: $shadow-lg;
+
+  @include respond-below('md') {
+    padding: $space-8 $space-6;
+  }
+}
+
+.quoteIcon {
+  color: var(--color-accent);
+  opacity: 0.4;
+  flex-shrink: 0;
+}
+
+.featuredQuote {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-6;
+}
+
+.featuredText {
+  font-family: $font-heading;
+  font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+  font-weight: $font-medium;
+  color: var(--color-text);
+  line-height: $leading-relaxed;
+  max-width: 64ch;
+  font-style: italic;
+  margin: 0;
+}
+
+.featuredAuthor {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+}
+
+.authorAvatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--gradient-accent);
+  color: #ffffff;
+  font-family: $font-heading;
+  font-size: $text-xl;
+  font-weight: $font-bold;
+  @include flex-center;
+  flex-shrink: 0;
+}
+
+.authorName {
+  font-family: $font-heading;
+  font-size: $text-base;
+  font-weight: $font-bold;
+  color: var(--color-text);
+  font-style: normal;
+  margin: 0;
+  max-width: none;
+  text-align: left;
+}
+
+.authorTitle {
+  font-size: $text-sm;
+  color: var(--color-text-muted);
+  text-align: left;
+  margin: 0;
+  max-width: none;
+}
+
+// ── Navigation ────────────────────────────────────────────────────────────────
+.nav {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+}
+
+.navBtn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  @include flex-center;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  @include focus-ring;
+
+  &:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+  }
+}
+
+.dots {
+  display: flex;
+  gap: $space-2;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-border-strong);
+  border: none;
+  cursor: pointer;
+  transition: all $transition-fast;
+  padding: 0;
+
+  @include focus-ring;
+
+  &.dotActive {
+    background: var(--color-primary);
+    width: 24px;
+    border-radius: $radius-full;
+  }
+}
+
+// ── Testimonial Grid ──────────────────────────────────────────────────────────
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-5;
+
+  @include respond-to('sm') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to('xl') {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.card {
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: $radius-2xl;
+  padding: $space-6;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  cursor: pointer;
+  transition: transform $transition-base, box-shadow $transition-base, border-color $transition-base;
+
+  &:hover, &.cardActive {
+    border-color: var(--color-primary);
+    box-shadow: $shadow-md;
+    transform: translateY(-2px);
+  }
+}
+
+.cardQuote {
+  color: var(--color-accent);
+  opacity: 0.5;
+}
+
+.cardText {
+  font-size: $text-sm;
+  color: var(--color-text-secondary);
+  line-height: $leading-relaxed;
+  font-style: italic;
+  @include line-clamp(4);
+  flex: 1;
+  margin: 0;
+  max-width: none;
+}
+
+.cardAuthor {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  margin-top: auto;
+}
+
+.authorAvatarSm {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--gradient-accent);
+  color: #ffffff;
+  font-family: $font-heading;
+  font-size: $text-base;
+  font-weight: $font-bold;
+  @include flex-center;
+  flex-shrink: 0;
+}
+
+.cardAuthorName {
+  font-size: $text-sm;
+  font-weight: $font-semibold;
+  color: var(--color-text);
+  margin: 0;
+  max-width: none;
+}
+
+.cardAuthorTitle {
+  font-size: $text-xs;
+  color: var(--color-text-secondary);
+  margin: 0;
+  max-width: none;
+}
+
+.cardAuthorCompany {
+  font-size: $text-xs;
+  color: var(--color-text-muted);
+  margin: 0;
+  max-width: none;
+}

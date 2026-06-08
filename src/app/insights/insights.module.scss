@@ -1,0 +1,77 @@
+// =============================================================================
+// Insights Page Styles — ProveIT Catalysts
+// =============================================================================
+
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.hero { background: var(--gradient-hero); padding: calc(#{$header-height} + #{$space-16}) 0 $space-20; position: relative; overflow: hidden; &::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.04) 1px, transparent 0); background-size: 40px 40px; } }
+.heroInner { @include container; position: relative; z-index: 1; }
+.eyebrow { @include eyebrow; color: rgba(255,255,255,0.7); margin-bottom: $space-4; }
+.headline { font-family: $font-heading; font-size: clamp(2rem,4.5vw,3.5rem); font-weight: $font-extrabold; color: #fff; letter-spacing: -0.03em; margin: 0 0 $space-5; max-width: 22ch; }
+.heroSub { font-size: clamp($text-base,1.5vw,$text-xl); color: rgba(255,255,255,0.75); line-height: $leading-relaxed; max-width: 56ch; margin: 0; }
+
+.section { @include section-padding; background: var(--color-background); }
+.inner { @include container; display: flex; flex-direction: column; gap: $space-10; }
+
+.filterRow { display: flex; gap: $space-2; flex-wrap: wrap; }
+.filterBtn {
+  padding: $space-2 $space-4;
+  height: 36px;
+  font-size: $text-sm;
+  font-weight: $font-medium;
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: $radius-full;
+  cursor: pointer;
+  transition: all $transition-fast;
+  @include focus-ring;
+  &:hover { border-color: var(--color-primary); color: var(--color-primary); }
+  &.filterBtnActive { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-text-on-primary); }
+}
+
+.featured {
+  background: var(--gradient-hero);
+  border-radius: $radius-2xl;
+  overflow: hidden;
+  margin-bottom: $space-8;
+  position: relative;
+  &::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.03) 1px, transparent 0); background-size: 32px 32px; }
+}
+
+.featuredContent { position: relative; z-index: 1; padding: $space-10 $space-10; display: flex; flex-direction: column; gap: $space-4; @include respond-below('md') { padding: $space-7; } }
+.featuredMeta { display: flex; align-items: center; gap: $space-2; flex-wrap: wrap; }
+.postDate { font-size: $text-xs; color: rgba(255,255,255,0.6); font-weight: $font-medium; }
+.separator { color: rgba(255,255,255,0.3); }
+.readTime { font-size: $text-xs; color: rgba(255,255,255,0.6); }
+.featuredTitle { font-family: $font-heading; font-size: clamp($text-2xl,3vw,$text-4xl); font-weight: $font-bold; color: #fff; line-height: $leading-snug; margin: 0; max-width: 24ch; }
+.featuredExcerpt { font-size: $text-base; color: rgba(255,255,255,0.7); line-height: $leading-relaxed; max-width: 56ch; margin: 0; }
+.titleLink { text-decoration: none; color: inherit; transition: opacity $transition-fast; &:hover { opacity: 0.85; } @include focus-ring; }
+.readMore { display: inline-flex; align-items: center; gap: $space-2; font-size: $text-sm; font-weight: $font-semibold; color: rgba(255,255,255,0.85); text-decoration: none; transition: gap $transition-fast; @include focus-ring; &:hover { gap: $space-3; color: #fff; } }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-5;
+  @include respond-to('sm') { grid-template-columns: repeat(2, 1fr); }
+  @include respond-to('lg') { grid-template-columns: repeat(3, 1fr); }
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: $radius-2xl;
+  padding: $space-6;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  transition: transform $transition-base, box-shadow $transition-base;
+  &:hover { transform: translateY(-4px); box-shadow: $shadow-md; }
+}
+
+.cardMeta { display: flex; align-items: center; gap: $space-2; flex-wrap: wrap; }
+.cardTitle { font-family: $font-heading; font-size: $text-lg; font-weight: $font-bold; color: var(--color-text); line-height: $leading-snug; flex: 1; margin: 0; max-width: none; }
+.cardExcerpt { font-size: $text-sm; color: var(--color-text-secondary); line-height: $leading-relaxed; @include line-clamp(3); flex: 1; margin: 0; max-width: none; }
+.cardFooter { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+.readMeta { display: flex; align-items: center; gap: $space-1; font-size: $text-xs; color: var(--color-text-muted); svg { color: var(--color-text-muted); } }

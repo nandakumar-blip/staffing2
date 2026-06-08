@@ -1,0 +1,215 @@
+// =============================================================================
+// Insights Teaser Section Styles — ProveIT Catalysts
+// =============================================================================
+
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.section {
+  @include section-padding;
+  background: var(--color-background);
+}
+
+.inner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: $space-10;
+}
+
+// ── Header Row ────────────────────────────────────────────────────────────────
+.headerRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: $space-6;
+  flex-wrap: wrap;
+}
+
+.viewAll {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  font-size: $text-sm;
+  font-weight: $font-semibold;
+  color: var(--color-primary);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+  transition: border-color $transition-fast, gap $transition-fast;
+
+  @include focus-ring;
+
+  &:hover {
+    border-color: var(--color-primary);
+    gap: $space-2;
+  }
+}
+
+// ── Layout ────────────────────────────────────────────────────────────────────
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-5;
+
+  @include respond-to('lg') {
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+}
+
+// ── Featured Article ──────────────────────────────────────────────────────────
+.featured {
+  background: var(--gradient-hero);
+  border-radius: $radius-2xl;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+  position: relative;
+  transition: transform $transition-base, box-shadow $transition-base;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-xl;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+  }
+}
+
+.featuredContent {
+  position: relative;
+  z-index: 1;
+  padding: $space-8;
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+  height: 100%;
+}
+
+.featuredMeta {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+
+.metaDate {
+  font-size: $text-xs;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: $font-medium;
+}
+
+.featuredTitle {
+  font-family: $font-heading;
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: $font-bold;
+  color: #ffffff;
+  line-height: $leading-snug;
+  flex: 1;
+  margin: 0;
+  max-width: none;
+}
+
+.featuredExcerpt {
+  font-size: $text-sm;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: $leading-relaxed;
+  @include line-clamp(3);
+  margin: 0;
+  max-width: none;
+}
+
+.readMore {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  font-size: $text-xs;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: auto;
+}
+
+.readLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-weight: $font-semibold;
+  margin-left: auto;
+  transition: color $transition-fast;
+
+  @include focus-ring;
+
+  &:hover { color: #ffffff; }
+}
+
+.titleLink {
+  text-decoration: none;
+  color: inherit;
+  transition: opacity $transition-fast;
+
+  &:hover { opacity: 0.85; }
+
+  @include focus-ring;
+}
+
+// ── Secondary Post Cards ──────────────────────────────────────────────────────
+.secondaryList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.postCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: $radius-xl;
+  padding: $space-6;
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  transition: transform $transition-base, box-shadow $transition-base, border-color $transition-base;
+  flex: 1;
+
+  &:hover {
+    transform: translateX(4px);
+    box-shadow: $shadow-md;
+    border-color: var(--color-border-strong);
+  }
+}
+
+.postMeta {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.postTitle {
+  font-family: $font-heading;
+  font-size: $text-base;
+  font-weight: $font-semibold;
+  color: var(--color-text);
+  line-height: $leading-snug;
+  margin: 0;
+  max-width: none;
+}
+
+.postFooter {
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+  margin-top: auto;
+}
+
+.readTime {
+  font-size: $text-xs;
+  color: var(--color-text-muted);
+  font-weight: $font-medium;
+}

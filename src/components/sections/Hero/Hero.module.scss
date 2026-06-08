@@ -1,0 +1,296 @@
+// =============================================================================
+// Hero Section Styles — ProveIT Catalysts
+// =============================================================================
+
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.hero {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-top: $header-height;
+  padding-bottom: $space-24;
+
+  @include respond-below('md') {
+    min-height: auto;
+    padding-top: calc(#{$header-height-mobile} + #{$space-12});
+    padding-bottom: $space-16;
+  }
+}
+
+// ── Background ────────────────────────────────────────────────────────────────
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.bgGradient {
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-hero);
+}
+
+.bgPattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.6) 1px, transparent 0);
+  background-size: 40px 40px;
+}
+
+// ── Floating Orbs ─────────────────────────────────────────────────────────────
+.orb1 {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 145, 218, 0.25), transparent 70%);
+  top: -100px;
+  right: 10%;
+  z-index: 0;
+  animation: float 8s ease-in-out infinite;
+}
+
+.orb2 {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 51, 141, 0.3), transparent 70%);
+  bottom: 0;
+  left: 15%;
+  z-index: 0;
+  animation: float 10s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-20px); }
+}
+
+// ── Main Layout ───────────────────────────────────────────────────────────────
+.inner {
+  @include container;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-12;
+  align-items: center;
+
+  @include respond-to('lg') {
+    grid-template-columns: 1fr 400px;
+    gap: $space-16;
+  }
+}
+
+// ── Content ───────────────────────────────────────────────────────────────────
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  border-radius: $radius-full;
+  font-size: $text-xs;
+  font-weight: $font-semibold;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  width: fit-content;
+  backdrop-filter: blur(8px);
+}
+
+.headline {
+  font-family: $font-heading;
+  font-size: clamp(2.25rem, 5.5vw, 4.5rem);
+  font-weight: $font-extrabold;
+  line-height: $leading-tight;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin: 0;
+  max-width: 14ch;
+}
+
+.accentLine {
+  color: var(--color-accent);
+  background: linear-gradient(90deg, #40B4E5, #00D4FF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.sub {
+  font-size: clamp($text-base, 1.5vw, $text-xl);
+  line-height: $leading-relaxed;
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 52ch;
+  margin: 0;
+}
+
+// ── CTA Buttons ───────────────────────────────────────────────────────────────
+.ctas {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  flex-wrap: wrap;
+}
+
+.ctaPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  padding: 0 $space-8;
+  height: 52px;
+  background: #ffffff;
+  color: var(--color-primary);
+  font-weight: $font-bold;
+  font-size: $text-base;
+  border-radius: $radius-lg;
+  text-decoration: none;
+  transition: transform $transition-fast, box-shadow $transition-base, background $transition-fast;
+  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.2);
+
+  @include focus-ring;
+
+  &:hover {
+    background: var(--color-accent-light);
+    color: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(255, 255, 255, 0.3);
+  }
+}
+
+.ctaSecondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 $space-8;
+  height: 52px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  font-weight: $font-semibold;
+  font-size: $text-base;
+  border-radius: $radius-lg;
+  text-decoration: none;
+  transition: border-color $transition-fast, background $transition-fast;
+  backdrop-filter: blur(4px);
+
+  @include focus-ring;
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+  }
+}
+
+// ── Quick Stats ───────────────────────────────────────────────────────────────
+.statsRow {
+  display: flex;
+  align-items: center;
+  gap: $space-6;
+  flex-wrap: wrap;
+  padding-top: $space-4;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.statPill {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.statValue {
+  font-family: $font-heading;
+  font-size: $text-2xl;
+  font-weight: $font-extrabold;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: $text-xs;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: $font-medium;
+}
+
+// ── Visual Cards (right side) ─────────────────────────────────────────────────
+.visual {
+  display: none;
+  position: relative;
+
+  @include respond-to('lg') {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+  }
+}
+
+.card1, .card2, .card3 {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  padding: $space-5 $space-6;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: $radius-xl;
+  backdrop-filter: blur(12px);
+  transition: transform $transition-base, background $transition-base;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateX(4px);
+  }
+}
+
+.card2 {
+  margin-left: $space-8;
+}
+
+.card3 {
+  margin-left: $space-4;
+}
+
+.cardIcon {
+  font-size: 1.75rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.cardTitle {
+  font-size: $text-sm;
+  font-weight: $font-semibold;
+  color: #ffffff;
+  margin: 0;
+  max-width: none;
+}
+
+.cardSub {
+  font-size: $text-xs;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+  max-width: none;
+}
+
+// ── Clip ──────────────────────────────────────────────────────────────────────
+.clip {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: var(--color-background);
+  clip-path: polygon(0 100%, 100% 100%, 100% 0);
+}

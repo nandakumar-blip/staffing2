@@ -1,0 +1,219 @@
+// =============================================================================
+// Contracts Showcase Section Styles — ProveIT Catalysts
+// =============================================================================
+
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.section {
+  @include section-padding;
+  background: var(--color-background);
+}
+
+.inner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: $space-10;
+}
+
+// ── Header Row ────────────────────────────────────────────────────────────────
+.headerRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-6;
+  flex-wrap: wrap;
+}
+
+// ── Filter Buttons ────────────────────────────────────────────────────────────
+.filterGroup {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.filterBtn {
+  padding: $space-2 $space-4;
+  height: 36px;
+  font-size: $text-sm;
+  font-weight: $font-medium;
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: $radius-full;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  @include focus-ring;
+
+  &:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  &.filterBtnActive {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-text-on-primary);
+  }
+}
+
+// ── Grid ──────────────────────────────────────────────────────────────────────
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-5;
+
+  @include respond-to('md') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+// ── Card ──────────────────────────────────────────────────────────────────────
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: $radius-2xl;
+  padding: $space-7;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  transition: transform $transition-base, box-shadow $transition-base, border-color $transition-base;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-lg;
+    border-color: var(--color-border-strong);
+  }
+}
+
+// ── Card Header ───────────────────────────────────────────────────────────────
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-3;
+}
+
+.agencyInfo {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-3;
+}
+
+.agencyIcon {
+  width: 40px;
+  height: 40px;
+  background: var(--color-surface-2);
+  border-radius: $radius-md;
+  @include flex-center;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.agencyName {
+  font-size: $text-sm;
+  font-weight: $font-semibold;
+  color: var(--color-text);
+  margin: 0 0 $space-1;
+  max-width: none;
+}
+
+.cardMeta {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.metaYear {
+  font-size: $text-xs;
+  color: var(--color-text-muted);
+  font-weight: $font-medium;
+}
+
+// ── Card Content ──────────────────────────────────────────────────────────────
+.cardTitle {
+  font-size: $text-lg;
+  font-weight: $font-bold;
+  color: var(--color-text);
+  line-height: $leading-snug;
+  margin: 0;
+  max-width: none;
+}
+
+.cardDesc {
+  font-size: $text-sm;
+  color: var(--color-text-secondary);
+  line-height: $leading-relaxed;
+  margin: 0;
+  @include line-clamp(3);
+  max-width: none;
+}
+
+// ── Card Stats ────────────────────────────────────────────────────────────────
+.cardStats {
+  display: flex;
+  align-items: center;
+  gap: $space-5;
+  flex-wrap: wrap;
+}
+
+.statItem {
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+  font-size: $text-xs;
+  font-weight: $font-semibold;
+  color: var(--color-text-secondary);
+
+  svg { color: var(--color-primary); }
+}
+
+// ── Skills ────────────────────────────────────────────────────────────────────
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}
+
+.skillTag {
+  padding: 3px 10px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: $radius-full;
+  font-size: $text-xs;
+  font-weight: $font-medium;
+  color: var(--color-text-secondary);
+}
+
+// ── View All ──────────────────────────────────────────────────────────────────
+.viewAll {
+  display: flex;
+  justify-content: center;
+}
+
+.viewAllLink {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  font-size: $text-base;
+  font-weight: $font-semibold;
+  color: var(--color-primary);
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+  transition: border-color $transition-fast, gap $transition-fast;
+
+  @include focus-ring;
+
+  &:hover {
+    border-color: var(--color-primary);
+    gap: $space-3;
+  }
+
+  svg { transition: transform $transition-fast; }
+  &:hover svg { transform: translateX(3px); }
+}

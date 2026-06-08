@@ -1,0 +1,59 @@
+// =============================================================================
+// SectionHeader Component Styles — ProveIT Catalysts
+// =============================================================================
+
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  max-width: 720px;
+
+  &.center {
+    align-items: center;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+
+    .subtext {
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+}
+
+.eyebrow {
+  @include eyebrow;
+  margin: 0;
+}
+
+.heading {
+  @include heading-lg;
+  color: var(--color-text);
+  margin: 0;
+  max-width: none;
+}
+
+.subtext {
+  @include body-lg;
+  color: var(--color-text-secondary);
+  max-width: 60ch;
+  margin: 0;
+}
+
+// Light variant (for dark backgrounds)
+.light {
+  .eyebrow {
+    color: var(--color-accent-light);
+  }
+
+  .heading {
+    color: #ffffff;
+  }
+
+  .subtext {
+    color: rgba(255, 255, 255, 0.75);
+  }
+}

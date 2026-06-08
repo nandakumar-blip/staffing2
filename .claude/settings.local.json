@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-Process -Name node -ErrorAction SilentlyContinue)",
+      "PowerShell(Stop-Process -Force)",
+      "PowerShell(taskkill /PID 13588 /F)",
+      "PowerShell(taskkill /PID 1100 /F)",
+      "PowerShell(netstat -ano)",
+      "PowerShell($logFile = \"C:\\\\Users\\\\conta\\\\AppData\\\\Local\\\\Temp\\\\nextjs-dev2.log\"; Remove-Item $logFile -ErrorAction SilentlyContinue; Set-Location \"C:\\\\PROJECT-nextjs-staffing2\"; Start-Process -NoNewWindow -FilePath \"cmd\" -ArgumentList \"/c npm run dev > $logFile 2>&1\"; Write-Host \"Server starting...\")",
+      "PowerShell(Invoke-WebRequest -Uri \"http://localhost:3000\" -UseBasicParsing -TimeoutSec 30 | Select-Object StatusCode, @{N='Size\\(KB\\)';E={[math]::Round\\($_.Content.Length/1KB,1\\)}})"
+    ]
+  }
+}

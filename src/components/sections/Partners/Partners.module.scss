@@ -1,0 +1,149 @@
+// =============================================================================
+// Partners Section Styles — ProveIT Catalysts
+// =============================================================================
+
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.section {
+  @include section-padding;
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.inner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: $space-12;
+}
+
+// ── Marquee ────────────────────────────────────────────────────────────────────
+.marqueeWrapper {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+// Fade edges for infinite scroll illusion
+.fadeLeft,
+.fadeRight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.fadeLeft {
+  left: 0;
+  background: linear-gradient(to right, var(--color-surface), transparent);
+}
+
+.fadeRight {
+  right: 0;
+  background: linear-gradient(to left, var(--color-surface), transparent);
+}
+
+.track {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  &:hover .row {
+    animation-play-state: paused;
+  }
+}
+
+.row {
+  display: flex;
+  gap: $space-4;
+  width: max-content;
+}
+
+.rowForward {
+  animation: marquee 30s linear infinite;
+}
+
+.rowReverse {
+  animation: marquee 25s linear infinite reverse;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+// ── Logo Card ─────────────────────────────────────────────────────────────────
+.logoCard {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-4 $space-6;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: $radius-xl;
+  white-space: nowrap;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+  cursor: default;
+
+  &:hover {
+    border-color: var(--color-border-strong);
+    box-shadow: $shadow-sm;
+  }
+}
+
+.logoText {
+  font-size: $text-sm;
+  font-weight: $font-semibold;
+  color: var(--color-text-secondary);
+}
+
+.tier {
+  font-size: 10px;
+  font-weight: $font-bold;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 7px;
+  border-radius: $radius-full;
+}
+
+.gold {
+  background: rgba(234, 179, 8, 0.15);
+  color: #92400E;
+
+  [data-theme='dark'] & {
+    background: rgba(234, 179, 8, 0.12);
+    color: #FCD34D;
+  }
+}
+
+.silver {
+  background: rgba(107, 114, 128, 0.12);
+  color: #374151;
+
+  [data-theme='dark'] & {
+    background: rgba(156, 163, 175, 0.12);
+    color: #9CA3AF;
+  }
+}
+
+.bronze {
+  background: rgba(180, 83, 9, 0.10);
+  color: #B45309;
+
+  [data-theme='dark'] & {
+    background: rgba(180, 83, 9, 0.12);
+    color: #FCA5A5;
+  }
+}
+
+// ── Note ─────────────────────────────────────────────────────────────────────
+.note {
+  text-align: center;
+  font-size: $text-xs;
+  color: var(--color-text-muted);
+}

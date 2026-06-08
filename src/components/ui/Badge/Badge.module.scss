@@ -1,0 +1,67 @@
+// =============================================================================
+// Badge Component Styles — ProveIT Catalysts
+// =============================================================================
+
+@use '../../../styles/variables' as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  font-size: $text-xs;
+  font-weight: $font-semibold;
+  border-radius: $radius-full;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+// Color variants
+.blue {
+  background: rgba(0, 145, 218, 0.12);
+  color: var(--color-accent);
+}
+
+.green {
+  background: rgba(0, 95, 78, 0.12);
+  color: #005F4E;
+
+  [data-theme='dark'] & {
+    background: rgba(38, 166, 154, 0.15);
+    color: #80CBC4;
+  }
+}
+
+.amber {
+  background: rgba(245, 158, 11, 0.12);
+  color: #B45309;
+
+  [data-theme='dark'] & {
+    background: rgba(245, 158, 11, 0.15);
+    color: #FCD34D;
+  }
+}
+
+.red {
+  background: rgba(220, 38, 38, 0.10);
+  color: #DC2626;
+
+  [data-theme='dark'] & {
+    background: rgba(239, 68, 68, 0.15);
+    color: #FCA5A5;
+  }
+}
+
+.gray {
+  background: var(--color-surface-2);
+  color: var(--color-text-secondary);
+}
+
+.purple {
+  background: rgba(124, 58, 237, 0.10);
+  color: #7C3AED;
+
+  [data-theme='dark'] & {
+    background: rgba(167, 139, 250, 0.15);
+    color: #A78BFA;
+  }
+}

@@ -1,0 +1,119 @@
+// =============================================================================
+// About Page Styles — ProveIT Catalysts
+// =============================================================================
+
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.hero {
+  background: var(--gradient-hero);
+  padding: calc(#{$header-height} + #{$space-16}) 0 $space-20;
+  position: relative;
+  overflow: hidden;
+  &::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.04) 1px, transparent 0); background-size: 40px 40px; }
+}
+
+.heroInner { @include container; position: relative; z-index: 1; }
+.eyebrow { @include eyebrow; color: rgba(255,255,255,0.7); margin-bottom: $space-4; }
+.headline { font-family: $font-heading; font-size: clamp(2rem,4.5vw,3.5rem); font-weight: $font-extrabold; color: #fff; letter-spacing: -0.03em; margin: 0 0 $space-5; max-width: 22ch; }
+.heroSub { font-size: clamp($text-base,1.5vw,$text-xl); color: rgba(255,255,255,0.75); line-height: $leading-relaxed; max-width: 56ch; margin: 0; }
+
+.section { @include section-padding; background: var(--color-background); }
+.sectionAlt { @include section-padding; background: var(--color-surface); }
+.inner { @include container; display: flex; flex-direction: column; gap: $space-10; }
+
+.storyInner {
+  @include container;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-12;
+  align-items: center;
+  padding-top: $space-20;
+  padding-bottom: $space-20;
+
+  @include respond-to('lg') { grid-template-columns: 1.3fr 1fr; }
+}
+
+.storyText {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  margin-top: $space-6;
+
+  p { font-size: $text-base; color: var(--color-text-secondary); line-height: $leading-relaxed; margin: 0; max-width: 64ch; }
+}
+
+.storyVisual {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-4;
+}
+
+.storyStat {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: $radius-xl;
+  padding: $space-6;
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  text-align: center;
+}
+
+.storyStatValue { font-family: $font-heading; font-size: $text-3xl; font-weight: $font-extrabold; color: var(--color-primary); line-height: 1; }
+.storyStatLabel { font-size: $text-xs; color: var(--color-text-muted); font-weight: $font-medium; }
+
+.valuesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-5;
+  margin-top: $space-12;
+
+  @include respond-to('lg') { grid-template-columns: repeat(4, 1fr); }
+}
+
+.valueCard {
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: $radius-xl;
+  padding: $space-7;
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  transition: transform $transition-base, border-color $transition-base;
+
+  &:hover { transform: translateY(-4px); border-color: var(--color-primary); }
+}
+
+.valueIcon { width: 48px; height: 48px; background: var(--color-surface-2); border-radius: $radius-lg; @include flex-center; color: var(--color-primary); }
+.valueTitle { font-size: $text-base; font-weight: $font-bold; color: var(--color-text); margin: 0; max-width: none; }
+.valueDesc { font-size: $text-sm; color: var(--color-text-secondary); line-height: $leading-relaxed; flex: 1; margin: 0; max-width: none; }
+
+.certGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-3;
+  margin-top: $space-8;
+
+  @include respond-to('sm') { grid-template-columns: repeat(2, 1fr); }
+}
+
+.certCard {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-4 $space-5;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: $radius-lg;
+}
+
+.certCheck { color: #22C55E; flex-shrink: 0; }
+.certText { font-size: $text-sm; font-weight: $font-medium; color: var(--color-text); }
+
+.naicsBox { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: $radius-xl; padding: $space-7; margin-top: $space-4; }
+.naicsTitle { font-size: $text-base; font-weight: $font-bold; color: var(--color-text); margin: 0 0 $space-5; max-width: none; }
+.naicsList { display: flex; flex-direction: column; gap: $space-3; }
+.naicsItem { display: flex; align-items: center; gap: $space-4; flex-wrap: wrap; }
+.naicsCode { font-family: $font-mono; font-size: $text-sm; font-weight: $font-bold; color: var(--color-primary); background: var(--color-surface-2); padding: 2px 8px; border-radius: $radius-sm; }
+.naicsDesc { font-size: $text-sm; color: var(--color-text-secondary); }

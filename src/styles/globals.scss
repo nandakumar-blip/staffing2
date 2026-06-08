@@ -1,0 +1,268 @@
+// =============================================================================
+// Global Styles — ProveIT Catalysts
+// CSS custom properties for all three themes, base reset, and typographic
+// defaults. This file is imported once in app/layout.tsx.
+// =============================================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'animations';
+
+// ── Google Fonts ─────────────────────────────────────────────────────────────
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+// ── CSS Custom Properties — Default (Professional Blue) ──────────────────────
+:root {
+  // Colors
+  --color-primary:          #00338D;
+  --color-primary-light:    #0057B8;
+  --color-primary-dark:     #001F6B;
+  --color-secondary:        #005EB8;
+  --color-accent:           #0091DA;
+  --color-accent-light:     #40B4E5;
+
+  // Backgrounds
+  --color-background:       #FFFFFF;
+  --color-surface:          #F4F6FA;
+  --color-surface-2:        #E8EDF5;
+  --color-surface-elevated: #FFFFFF;
+
+  // Text
+  --color-text:             #1A1A2E;
+  --color-text-secondary:   #4A5568;
+  --color-text-muted:       #718096;
+  --color-text-on-primary:  #FFFFFF;
+
+  // Borders
+  --color-border:           #E2E8F0;
+  --color-border-strong:    #CBD5E0;
+
+  // Special elements
+  --color-header-bg:        #FFFFFF;
+  --color-header-border:    rgba(0, 0, 0, 0.08);
+  --color-footer-bg:        #00338D;
+  --color-footer-surface:   #00215A;
+  --color-footer-text:      #FFFFFF;
+  --color-footer-muted:     rgba(255, 255, 255, 0.65);
+
+  // Shadows
+  --shadow-sm:              0 1px 3px rgba(0, 51, 141, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md:              0 4px 12px rgba(0, 51, 141, 0.10), 0 2px 4px rgba(0, 0, 0, 0.06);
+  --shadow-lg:              0 10px 30px rgba(0, 51, 141, 0.12), 0 4px 8px rgba(0, 0, 0, 0.06);
+  --shadow-xl:              0 20px 60px rgba(0, 51, 141, 0.15), 0 8px 16px rgba(0, 0, 0, 0.08);
+
+  // Gradients
+  --gradient-hero:          linear-gradient(135deg, #001F6B 0%, #00338D 40%, #005EB8 100%);
+  --gradient-accent:        linear-gradient(135deg, #0091DA, #00338D);
+  --gradient-surface:       linear-gradient(180deg, #F4F6FA 0%, #FFFFFF 100%);
+
+  // Scrollbar
+  color-scheme: light;
+}
+
+// ── Dark Theme ───────────────────────────────────────────────────────────────
+[data-theme='dark'] {
+  --color-primary:          #4DADF7;
+  --color-primary-light:    #74C0FC;
+  --color-primary-dark:     #1E90FF;
+  --color-secondary:        #1E90FF;
+  --color-accent:           #00D4FF;
+  --color-accent-light:     #7FE9FF;
+
+  --color-background:       #0A0E1A;
+  --color-surface:          #141929;
+  --color-surface-2:        #1E2640;
+  --color-surface-elevated: #1A2035;
+
+  --color-text:             #E8EAF0;
+  --color-text-secondary:   #A0AEC0;
+  --color-text-muted:       #718096;
+  --color-text-on-primary:  #0A0E1A;
+
+  --color-border:           #2D3748;
+  --color-border-strong:    #4A5568;
+
+  --color-header-bg:        #0D1117;
+  --color-header-border:    rgba(255, 255, 255, 0.06);
+  --color-footer-bg:        #060913;
+  --color-footer-surface:   #0A0E1A;
+  --color-footer-text:      #E8EAF0;
+  --color-footer-muted:     rgba(232, 234, 240, 0.55);
+
+  --shadow-sm:              0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md:              0 4px 12px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-lg:              0 10px 30px rgba(0, 0, 0, 0.5), 0 4px 8px rgba(0, 0, 0, 0.3);
+  --shadow-xl:              0 20px 60px rgba(0, 0, 0, 0.6), 0 8px 16px rgba(0, 0, 0, 0.35);
+
+  --gradient-hero:          linear-gradient(135deg, #060913 0%, #0A0E1A 50%, #141929 100%);
+  --gradient-accent:        linear-gradient(135deg, #00D4FF, #1E90FF);
+  --gradient-surface:       linear-gradient(180deg, #0A0E1A 0%, #141929 100%);
+
+  color-scheme: dark;
+}
+
+// ── Green Accent Theme ───────────────────────────────────────────────────────
+[data-theme='green'] {
+  --color-primary:          #005F4E;
+  --color-primary-light:    #007A64;
+  --color-primary-dark:     #004038;
+  --color-secondary:        #00897B;
+  --color-accent:           #26A69A;
+  --color-accent-light:     #80CBC4;
+
+  --color-background:       #F5FAF7;
+  --color-surface:          #E8F5EE;
+  --color-surface-2:        #D4EDE0;
+  --color-surface-elevated: #FFFFFF;
+
+  --color-text:             #1A2A20;
+  --color-text-secondary:   #2D5040;
+  --color-text-muted:       #4A7A60;
+  --color-text-on-primary:  #FFFFFF;
+
+  --color-border:           #C8E6D4;
+  --color-border-strong:    #A5D6BA;
+
+  --color-header-bg:        #FFFFFF;
+  --color-header-border:    rgba(0, 95, 78, 0.1);
+  --color-footer-bg:        #003D33;
+  --color-footer-surface:   #002A22;
+  --color-footer-text:      #FFFFFF;
+  --color-footer-muted:     rgba(255, 255, 255, 0.65);
+
+  --shadow-sm:              0 1px 3px rgba(0, 95, 78, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md:              0 4px 12px rgba(0, 95, 78, 0.10), 0 2px 4px rgba(0, 0, 0, 0.06);
+  --shadow-lg:              0 10px 30px rgba(0, 95, 78, 0.12), 0 4px 8px rgba(0, 0, 0, 0.06);
+  --shadow-xl:              0 20px 60px rgba(0, 95, 78, 0.15), 0 8px 16px rgba(0, 0, 0, 0.08);
+
+  --gradient-hero:          linear-gradient(135deg, #002A22 0%, #003D33 40%, #005F4E 100%);
+  --gradient-accent:        linear-gradient(135deg, #26A69A, #005F4E);
+  --gradient-surface:       linear-gradient(180deg, #E8F5EE 0%, #F5FAF7 100%);
+
+  color-scheme: light;
+}
+
+// ── CSS Reset ────────────────────────────────────────────────────────────────
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+// ── Base HTML ────────────────────────────────────────────────────────────────
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: $font-sans;
+  font-size: $text-base;
+  line-height: $leading-relaxed;
+  color: var(--color-text);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+// ── Typography ───────────────────────────────────────────────────────────────
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-heading;
+  color: var(--color-text);
+  line-height: $leading-tight;
+  font-weight: $font-bold;
+}
+
+h1 { font-size: clamp(2rem, 5vw, 4rem); letter-spacing: -0.03em; }
+h2 { font-size: clamp(1.75rem, 3.5vw, 2.75rem); letter-spacing: -0.02em; }
+h3 { font-size: clamp(1.375rem, 2.5vw, 1.875rem); letter-spacing: -0.01em; }
+h4 { font-size: clamp(1.125rem, 2vw, 1.375rem); }
+h5 { font-size: $text-lg; }
+h6 { font-size: $text-base; }
+
+p {
+  color: var(--color-text-secondary);
+  max-width: 70ch;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: var(--color-accent);
+  }
+
+  @include focus-ring;
+}
+
+strong, b { font-weight: $font-semibold; }
+em, i { font-style: italic; }
+
+ul, ol {
+  padding-left: $space-6;
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  border: none;
+  background: none;
+}
+
+input, textarea, select {
+  font-family: inherit;
+  font-size: $text-base;
+}
+
+// ── Utility Classes ───────────────────────────────────────────────────────────
+.container {
+  @include container;
+}
+
+.section {
+  @include section-padding;
+}
+
+.visually-hidden {
+  @include visually-hidden;
+}
+
+// Gradient text utility
+.gradient-text {
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// ── Scrollbar Styling ─────────────────────────────────────────────────────────
+html {
+  @include custom-scrollbar;
+}
+
+// ── Selection ─────────────────────────────────────────────────────────────────
+::selection {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+// ── Focus Styles ──────────────────────────────────────────────────────────────
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}

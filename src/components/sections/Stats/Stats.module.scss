@@ -1,0 +1,63 @@
+// =============================================================================
+// Stats Section Styles — ProveIT Catalysts
+// =============================================================================
+
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.section {
+  background: var(--color-primary);
+  padding: $space-16 0;
+}
+
+.inner {
+  @include container;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-8 $space-12;
+
+  @include respond-to('md') {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: $space-6;
+  position: relative;
+
+  @include respond-to('md') {
+    &:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 25%;
+      bottom: 25%;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.15);
+    }
+  }
+}
+
+.statNumber {
+  font-family: $font-heading;
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  font-weight: $font-extrabold;
+  color: #ffffff;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: $space-2;
+  font-variant-numeric: tabular-nums;
+}
+
+.statLabel {
+  font-size: $text-sm;
+  font-weight: $font-medium;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+  max-width: 16ch;
+}

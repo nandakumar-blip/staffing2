@@ -1,0 +1,334 @@
+// =============================================================================
+// Footer Styles — ProveIT Catalysts
+// =============================================================================
+
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.footer {
+  background: var(--color-footer-bg);
+  color: var(--color-footer-text);
+}
+
+// ── CTA Strip ────────────────────────────────────────────────────────────────
+.ctaStrip {
+  background: var(--color-footer-surface);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: $space-12 0;
+}
+
+.ctaInner {
+  @include container;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-8;
+  flex-wrap: wrap;
+}
+
+.ctaText {
+  flex: 1;
+  min-width: 280px;
+}
+
+.ctaHeading {
+  font-family: $font-heading;
+  font-size: clamp(1.375rem, 2.5vw, 2rem);
+  font-weight: $font-bold;
+  color: #ffffff;
+  margin: 0 0 $space-2;
+  max-width: none;
+}
+
+.ctaSub {
+  font-size: $text-base;
+  color: var(--color-footer-muted);
+  margin: 0;
+  max-width: 52ch;
+}
+
+.ctaButtons {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.ctaBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  padding: 0 $space-6;
+  height: 48px;
+  background: #ffffff;
+  color: var(--color-footer-bg);
+  font-weight: $font-semibold;
+  font-size: $text-base;
+  border-radius: $radius-md;
+  text-decoration: none;
+  transition: background $transition-fast, transform $transition-fast;
+
+  &:hover {
+    background: var(--color-accent-light);
+    color: var(--color-footer-bg);
+    transform: translateY(-1px);
+  }
+
+  @include focus-ring;
+}
+
+.ctaOutline {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 $space-6;
+  height: 48px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  font-weight: $font-semibold;
+  font-size: $text-base;
+  border-radius: $radius-md;
+  text-decoration: none;
+  transition: border-color $transition-fast, background $transition-fast;
+
+  &:hover {
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+  }
+
+  @include focus-ring;
+}
+
+// ── Main Footer Body ──────────────────────────────────────────────────────────
+.body {
+  padding: $space-16 0 $space-12;
+}
+
+.bodyInner {
+  @include container;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-10;
+
+  @include respond-to('sm') {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @include respond-to('lg') {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: $space-12;
+  }
+}
+
+// ── Company Column ────────────────────────────────────────────────────────────
+.companyCol {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.footerLogo {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  text-decoration: none;
+  width: fit-content;
+
+  @include focus-ring;
+}
+
+.logoMark {
+  width: 38px;
+  height: 38px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: $radius-md;
+  @include flex-center;
+  flex-shrink: 0;
+
+  span {
+    font-family: $font-heading;
+    font-size: $text-lg;
+    font-weight: $font-extrabold;
+    color: #ffffff;
+  }
+}
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.logoName {
+  font-family: $font-heading;
+  font-size: $text-base;
+  font-weight: $font-bold;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.logoSub {
+  font-size: $text-xs;
+  color: var(--color-footer-muted);
+}
+
+.tagline {
+  font-size: $text-sm;
+  color: var(--color-footer-muted);
+  line-height: $leading-relaxed;
+  max-width: 36ch;
+  margin: 0;
+}
+
+// ── Address / Contact ─────────────────────────────────────────────────────────
+.address {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  font-style: normal;
+}
+
+.contactLink {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-2;
+  font-size: $text-sm;
+  color: var(--color-footer-muted);
+  text-decoration: none;
+  transition: color $transition-fast;
+  line-height: $leading-normal;
+
+  svg { flex-shrink: 0; margin-top: 1px; }
+
+  &:hover { color: #ffffff; }
+}
+
+// ── Social ────────────────────────────────────────────────────────────────────
+.social {
+  display: flex;
+  gap: $space-2;
+}
+
+.socialLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-footer-muted);
+  border-radius: $radius-md;
+  text-decoration: none;
+  transition: background $transition-fast, color $transition-fast;
+
+  @include focus-ring;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+  }
+}
+
+// ── Nav Columns ───────────────────────────────────────────────────────────────
+.colHeading {
+  font-size: $text-xs;
+  font-weight: $font-semibold;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-footer-muted);
+  margin: 0 0 $space-5;
+  max-width: none;
+}
+
+.linkList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.footerLink {
+  font-size: $text-sm;
+  color: var(--color-footer-muted);
+  text-decoration: none;
+  transition: color $transition-fast;
+
+  &:hover { color: #ffffff; }
+
+  @include focus-ring;
+}
+
+// ── Certifications ────────────────────────────────────────────────────────────
+.certs {
+  margin-top: $space-6;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.certLabel {
+  font-size: $text-xs;
+  font-weight: $font-semibold;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-footer-muted);
+  margin: 0;
+}
+
+.certBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  font-size: $text-xs;
+  font-weight: $font-medium;
+  color: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: $radius-full;
+  width: fit-content;
+}
+
+// ── Bottom Bar ────────────────────────────────────────────────────────────────
+.bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: $space-5 0;
+}
+
+.bottomInner {
+  @include container;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-4;
+  flex-wrap: wrap;
+}
+
+.copyright {
+  font-size: $text-xs;
+  color: var(--color-footer-muted);
+  margin: 0;
+  max-width: none;
+}
+
+.legalNav {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.legalLink {
+  font-size: $text-xs;
+  color: var(--color-footer-muted);
+  text-decoration: none;
+  transition: color $transition-fast;
+
+  &:hover { color: #ffffff; }
+}
+
+.separator {
+  color: var(--color-footer-muted);
+  opacity: 0.4;
+}
